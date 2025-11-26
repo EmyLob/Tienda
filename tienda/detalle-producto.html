@@ -1,0 +1,1918 @@
+<!doctype html>
+<html lang="es" data-bs-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="" />
+    <meta name="author" content="Tu Nombre" />
+    <meta name="generator" content="Astro v5.13.2" />
+    <title>ESTILO REAL · Detalles del Producto</title>
+    <link
+      rel="canonical"
+      href="https://getbootstrap.com/docs/5.3/examples/carousel/"
+    />
+    <script src="assets/js/color-modes.js"></script>
+    <link href="assets/dist/css/bootstrap.min.css" rel="stylesheet" />
+    
+    <!-- Google Fonts para tipografía elegante -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <meta name="theme-color" content="#ffffff" />
+    <link href="carousel.css" rel="stylesheet" />
+    <link href="assets/dist/css/stilo.css" rel="stylesheet" />
+    <link href="tienda/css/stilo.css" rel="stylesheet" />
+
+    <style>
+      /* Estilos específicos para la página de detalles del producto */
+.product-detail-section {
+    padding: 100px 0 60px;
+}
+
+.product-image-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.product-main-image {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-thumbnails {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.product-thumbnail {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 1px solid #e5e5e5;
+    transition: all 0.3s ease;
+}
+
+.product-thumbnail.active {
+    border-color: #000;
+}
+
+.product-info-container {
+    padding-left: 40px;
+}
+
+.product-category {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: #8a8a8a;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.product-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #000;
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.product-rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.rating-stars {
+    color: #ffc107;
+}
+
+.rating-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.product-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #000;
+    margin-bottom: 25px;
+}
+
+.product-description {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.option-section {
+    margin-bottom: 25px;
+}
+
+.option-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #000;
+    margin-bottom: 12px;
+}
+
+.color-options {
+    display: flex;
+    gap: 10px;
+}
+
+.color-option {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.color-option.active {
+    border-color: #000;
+}
+
+.size-options {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.size-option {
+    padding: 8px 15px;
+    border: 1px solid #e5e5e5;
+    background: #fff;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.size-option.active {
+    background: #000;
+    color: #fff;
+    border-color: #000;
+}
+
+.add-to-cart-btn {
+    background: #000;
+    color: #fff;
+    border: none;
+    padding: 15px 40px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    width: 100%;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.add-to-cart-btn:hover {
+    background: #333;
+}
+
+.shipping-info {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+    text-align: left;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 2px;
+    background-color: #000;
+}
+
+.related-products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.reviews-section {
+    margin-top: 60px;
+}
+
+.review-card {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.reviewer-name {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    color: #000;
+    margin-bottom: 5px;
+}
+
+.review-date {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    color: #999;
+}
+
+.review-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #666;
+}
+
+/* Estilos para el sistema de calificación con estrellas */
+.star-rating {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.star-rating input {
+  display: none;
+}
+
+.star-label {
+  font-size: 1.8rem;
+  color: #ddd;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.star-rating input:checked ~ .star-label,
+.star-rating input:hover ~ .star-label,
+.star-label:hover {
+  color: #ffc107;
+}
+
+.star-rating:hover .star-label {
+  color: #ffc107;
+}
+
+.star-rating .star-label:hover ~ .star-label {
+  color: #ffc107;
+}
+
+/* Estilos para las reseñas */
+.review-rating {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+
+.review-star {
+  color: #ffc107;
+  font-size: 1rem;
+}
+
+/* Estilos para el formulario de reseñas - MODIFICADO */
+.add-review-section {
+  background: #f9f9f9;
+  padding: 25px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  border: 2px solid #000; /* Borde negro agregado */
+}
+
+.add-review-section h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  color: #000; /* Color negro para el título */
+  margin-bottom: 25px;
+  font-size: 1.5rem;
+}
+
+.form-control {
+  border: 2px solid #000; /* Borde negro para los campos */
+  border-radius: 4px;
+  padding: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  background-color: #fff; /* Fondo blanco fijo */
+  color: #000; /* Texto negro */
+}
+
+/* CORRECCIÓN: Eliminar el fondo negro al hacer focus */
+.form-control:focus {
+  border-color: #000;
+  box-shadow: 0 0 0 0.2rem rgba(0, 0, 0, 0.1);
+  outline: none;
+  background-color: #fff; /* Mantener fondo blanco */
+  color: #000; /* Mantener texto negro */
+}
+
+/* CORRECCIÓN: Eliminar estilos por defecto del navegador */
+.form-control:-webkit-autofill,
+.form-control:-webkit-autofill:hover, 
+.form-control:-webkit-autofill:focus {
+  -webkit-text-fill-color: #000;
+  -webkit-box-shadow: 0 0 0px 1000px #fff inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.form-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600; /* Más negrita */
+  color: #000; /* Color negro */
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+/* Estilos para cuando no hay reseñas */
+.no-reviews {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Estilos para el menú de usuario */
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 10px;
+}
+
+.user-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    color: #000;
+    font-weight: 500;
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #000;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.dropdown-menu {
+    border: none;
+    border-radius: 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.dropdown-item {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    padding: 8px 16px;
+}
+
+.dropdown-item:hover {
+    background: #f8f9fa;
+    color: #000;
+}
+
+/* Flechita del dropdown en color negro */
+.user-menu .dropdown-toggle::after {
+    color: #000 !important;
+    border-top-color: #000 !important;
+}
+
+/* Loading spinner */
+.loading-spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 0;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #000;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Estilos para el buscador */
+.search-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-input {
+    width: 0;
+    padding: 0;
+    border: none;
+    border-bottom: 1px solid #000; /* Línea negra */
+    background: transparent;
+    transition: all 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: #666; /* Texto en negro claro */
+}
+
+.search-input::placeholder {
+    color: #666; /* Placeholder en negro claro */
+    opacity: 1; /* Asegura que se vea bien en todos los navegadores */
+}
+
+.search-input.active {
+    width: 200px;
+    padding: 5px 10px;
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Resto del código CSS permanece igual */
+.search-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-top: none;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.search-result-item {
+    padding: 10px;
+    border-bottom: 1px solid #f5f5f5;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.3s ease;
+}
+
+.search-result-item:hover {
+    background: #f8f9fa;
+}
+
+.search-result-item img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+}
+
+.search-result-info h5 {
+    margin: 0;
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+}
+
+.search-result-info p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #000;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 0.7rem;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+}
+
+
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 380px;
+    height: 100vh;
+    background: #ffffff;
+    color: #000;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    z-index: 9999;
+    transition: right 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-sidebar.active {
+    right: 0;
+}
+
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 9998;
+    display: none;
+}
+
+.cart-overlay.active {
+    display: block;
+}
+
+.cart-header {
+    padding: 20px;
+    border-bottom: 1px solid #e5e5e5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+}
+
+.cart-header h3 {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: #000;
+}
+
+.close-cart {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #666;
+    transition: color 0.3s ease;
+}
+
+.close-cart:hover {
+    color: #000;
+}
+
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background: #ffffff;
+}
+
+.cart-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    border-bottom: 1px solid #f0f0f0;
+    background: #fafafa;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+}
+
+.cart-item:hover {
+    background: #f5f5f5;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.item-image img {
+    width: 80px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.item-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.item-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    margin: 0 0 8px 0;
+    font-weight: 600;
+    color: #000;
+    line-height: 1.3;
+}
+
+.item-variants {
+    font-size: 0.75rem;
+    color: #666;
+    margin: 0 0 12px 0;
+    font-family: 'Inter', sans-serif;
+}
+
+.item-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 4px;
+}
+
+.btn-quantity {
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: #f0f0f0;
+    color: #000;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+.btn-quantity:hover {
+    background: #e0e0e0;
+}
+
+.quantity {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    color: #000;
+    min-width: 20px;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.item-price {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #000;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.btn-remove {
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    align-self: flex-start;
+    padding: 5px;
+    transition: color 0.3s ease;
+    flex-shrink: 0;
+}
+
+.btn-remove:hover {
+    color: #ff4444;
+}
+
+.cart-footer {
+    padding: 20px;
+    border-top: 1px solid #e5e5e5;
+    background: #ffffff;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #000;
+}
+
+.total-amount {
+    color: #000;
+}
+
+.btn-checkout {
+    width: 100%;
+    background: #000;
+    color: #fff;
+    border: none;
+    padding: 15px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.btn-checkout:hover {
+    background: #333;
+    transform: translateY(-1px);
+}
+
+.btn-continue-shopping {
+    display: block;
+    text-align: center;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    padding: 12px;
+    border: 1px solid #e0e0e0;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.btn-continue-shopping:hover {
+    background: #f8f9fa;
+    color: #000;
+    text-decoration: none;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 60px 20px;
+    color: #000;
+}
+
+.empty-cart i {
+    font-size: 3rem;
+    color: #e0e0e0;
+    margin-bottom: 20px;
+}
+
+.empty-cart p {
+    margin-bottom: 20px;
+    color: #666;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Scrollbar personalizado para el carrito */
+.cart-items::-webkit-scrollbar {
+    width: 6px;
+}
+
+.cart-items::-webkit-scrollbar-track {
+    background: #f5f5f5;
+}
+
+.cart-items::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.cart-items::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Notificación */
+.cart-notification {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background: #000;
+    color: #fff;
+    padding: 15px 20px;
+    border-radius: 5px;
+    z-index: 9999;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    animation: slideInRight 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.notification-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.notification-content i {
+    color: #28a745;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .cart-sidebar {
+        width: 100%;
+        right: -100%;
+    }
+    
+    .cart-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .item-controls {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .quantity-controls {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 992px) {
+    .product-info-container {
+        padding-left: 0;
+        margin-top: 40px;
+    }
+    
+    .related-products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .product-title {
+        font-size: 2rem;
+    }
+    
+    .related-products-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.fav-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #000;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 0.7rem;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+}
+
+.btn-fav {
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+    font-size: 1.3rem;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.btn-fav.active {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-fav:hover {
+    background: #dc3545;
+    color: white;
+    transform: scale(1.1);
+}
+
+/* Estilos para notificaciones */
+.notification {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background: #000;
+    color: #fff;
+    padding: 15px 20px;
+    border-radius: 5px;
+    z-index: 9999;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    animation: slideInRight 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+    </style>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <symbol id="check2" viewBox="0 0 16 16">
+        <path
+          d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+        ></path>
+      </symbol>
+      <symbol id="circle-half" viewBox="0 0 16 16">
+        <path
+          d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"
+        ></path>
+      </symbol>
+      <symbol id="moon-stars-fill" viewBox="0 0 16 16">
+        <path
+          d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"
+        ></path>
+        <path
+          d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"
+        ></path>
+      </symbol>
+      <symbol id="sun-fill" viewBox="0 0 16 16">
+        <path
+          d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"
+        ></path>
+      </symbol>
+    </svg>
+
+    <!-- Header y Navegación BLANCA -->
+    <header>
+      <nav class="navbar navbar-expand-md navbar-light fixed-top bg-white border-bottom">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="index.html">ESTILO REAL</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarCollapse"
+            aria-controls="navbarCollapse"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav me-auto mb-2 mb-md-0">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">Inicio</a>
+              </li>
+              
+              <li class="nav-item">
+                <a class="nav-link" href="accesorios.html">Accesorios</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="bolsos.html">Bolsos</a></li>
+              <li class="nav-item">
+                <a class="nav-link" href="relojes.html">Relojes</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="calzado.html">Calzado</a>
+              </li>
+            </ul>
+                    <div class="nav-icons">
+          <!-- Barra de búsqueda integrada en el menú -->
+          <div class="search-container">
+            <input 
+              type="text" 
+              class="search-input" 
+              placeholder="Buscar productos..."
+            >
+            <a href="#" class="nav-icon">
+              <i class="bi bi-search"></i>
+            </a>
+            <div class="search-results" id="searchResults"></div>
+          </div>
+          
+          <!-- Corazón para favoritos - ACTUALIZADO -->
+          <a href="misfavoritos.html" class="nav-icon" id="favIcon">
+            <i class="bi bi-heart"></i>
+            <span class="fav-count">0</span>
+          </a>
+          
+          <!-- Carrito de compras -->
+          <a href="#" class="nav-icon" id="cartIcon">
+            <i class="bi bi-cart3"></i>
+            <span class="cart-count">0</span>
+          </a>
+          
+          <!-- Botón Iniciar Sesión o Menú de Usuario -->
+          <div id="authSection">
+            <!-- Se llenará dinámicamente con JavaScript -->
+          </div>
+        </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Sección de Detalles del Producto -->
+      <section class="product-detail-section">
+        <div class="container">
+          <div class="row">
+            <!-- Columna de Imágenes -->
+            <div class="col-md-6">
+  <div class="product-image-container">
+    <img 
+      id="mainProductImage"
+      alt="Producto" 
+      class="product-main-image"
+    >
+    <!-- Botón de favoritos agregado -->
+    <button class="btn-fav" id="productFavBtn">
+      <i class="bi bi-heart"></i>
+    </button>
+  </div>
+  <div class="product-thumbnails" id="productThumbnails">
+    <!-- Las miniaturas se generarán dinámicamente -->
+  </div>
+</div>
+            
+            <!-- Columna de Información -->
+            <div class="col-md-6">
+              <div class="product-info-container">
+                <p class="product-category" id="productCategory">CATEGORÍA</p>
+                <h1 class="product-title" id="productTitle">Nombre del Producto</h1>
+                
+                <div class="product-rating">
+                  <div class="rating-stars" id="productRating">
+                    <!-- Las estrellas se generarán dinámicamente -->
+                  </div>
+                  <span class="rating-text" id="ratingText">0.00 (0 reseñas)</span>
+                </div>
+                
+                <div class="product-price" id="productPrice">$0.00</div>
+                
+                <p class="product-description" id="productDescription">
+                  Descripción del producto.
+                </p>
+                
+                <!-- BOTÓN AÑADIR AL CARRITO (sin las secciones eliminadas) -->
+                <button class="add-to-cart-btn">AÑADIR AL CARRITO</button>
+                
+                <!-- INFORMACIÓN DE ENVÍO ACTUALIZADA -->
+                <p class="shipping-info">
+                  <i class="bi bi-truck"></i> Envío gratis en pedidos superiores a $150.000 COP. Recibe en 3-5 días hábiles.
+                </p>
+                <p class="shipping-info">
+                  <i class="bi bi-arrow-repeat"></i> Devoluciones gratuitas hasta 30 días después de la compra.
+                </p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Sección de Productos Relacionados -->
+          <div class="related-products-section" style="margin-top: 80px;">
+            <h2 class="section-title" style="color: #000;">También le puede interesar</h2>
+            <div class="related-products-grid" id="relatedProducts">
+              <!-- Los productos relacionados se generarán dinámicamente -->
+            </div>
+          </div>
+          
+          <!-- Sección de Opiniones de Clientes - MODIFICADO -->
+          <div class="reviews-section">
+            <h2 class="section-title" style="color: #000;">Opiniones de Clientes</h2>
+            
+            <!-- Lista de reseñas existentes - AHORA ARRIBA -->
+            <div id="productReviews">
+              <!-- Las reseñas se generarán dinámicamente -->
+            </div>
+            
+            <!-- Formulario para agregar reseña - AHORA ABAJO -->
+            <div class="add-review-section">
+              <h3 class="mb-4">Deja tu reseña</h3>
+              
+              <!-- Sistema de calificación con estrellas -->
+              <div class="rating-input mb-3">
+                <p class="option-title">Tu calificación</p>
+                <div class="star-rating">
+                  <input type="radio" id="star5" name="rating" value="5">
+                  <label for="star5" class="star-label">★</label>
+                  <input type="radio" id="star4" name="rating" value="4">
+                  <label for="star4" class="star-label">★</label>
+                  <input type="radio" id="star3" name="rating" value="3">
+                  <label for="star3" class="star-label">★</label>
+                  <input type="radio" id="star2" name="rating" value="2">
+                  <label for="star2" class="star-label">★</label>
+                  <input type="radio" id="star1" name="rating" value="1">
+                  <label for="star1" class="star-label">★</label>
+                </div>
+              </div>
+              
+              <!-- Formulario de comentario -->
+              <form id="reviewForm">
+                <div class="mb-3">
+                  <label for="reviewerName" class="form-label">Tu nombre</label>
+                  <input type="text" class="form-control" id="reviewerName" required>
+                </div>
+                <div class="mb-3">
+                  <label for="reviewComment" class="form-label">Tu comentario</label>
+                  <textarea class="form-control" id="reviewComment" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="add-to-cart-btn">Enviar Reseña</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER ELEGANTE -->
+    <footer class="elegant-footer">
+      <div class="container">
+        <div class="footer-content">
+          <!-- Columna 1: Logo y descripción -->
+          <div class="footer-column">
+            <h3 class="footer-logo">ESTILO REAL</h3>
+            <p class="footer-description">
+              Donde la elegancia se encuentra con la autenticidad. Descubre piezas únicas que definen tu estilo personal.
+            </p>
+            <div class="social-links">
+              <a href="#" class="social-link">
+                <i class="bi bi-instagram"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="bi bi-facebook"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="bi bi-pinterest"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="bi bi-tiktok"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Columna 2: Enlaces rápidos -->
+          <div class="footer-column">
+            <h4 class="footer-title">COLECCIONES</h4>
+            <ul class="footer-links">
+              <li><a href="#">Nueva Temporada</a></li>
+              <li><a href="#">Edición Limitada</a></li>
+              <li><a href="#">Pre-collección</a></li>
+              <li><a href="#">Archivo</a></li>
+              <li><a href="#">Cápsulas</a></li>
+            </ul>
+          </div>
+
+          <!-- Columna 3: Categorías -->
+          <div class="footer-column">
+            <h4 class="footer-title">CATEGORÍAS</h4>
+            <ul class="footer-links">
+              <li><a href="#">Chaquetas</a></li>
+              <li><a href="#">Vestidos</a></li>
+              <li><a href="#">Blusas</a></li>
+              <li><a href="#">Suéteres</a></li>
+              <li><a href="#">Jeans</a></li>
+              <li><a href="#">Zapatos</a></li>
+              <li><a href="#">Accesorios</a></li>
+            </ul>
+          </div>
+
+          <!-- Columna 4: Contacto y newsletter -->
+          <div class="footer-column">
+            <h4 class="footer-title">MANTENTE INFORMADO</h4>
+            <p class="newsletter-text">
+              Suscríbete para recibir novedades exclusivas y acceso anticipado a nuevas colecciones.
+            </p>
+            <form class="newsletter-form">
+              <div class="input-group">
+                <input type="email" class="form-control" placeholder="Tu email" required>
+                <button type="submit" class="btn-newsletter">
+                  <i class="bi bi-arrow-right"></i>
+                </button>
+              </div>
+            </form>
+            
+            <!-- CONTACTO ACTUALIZADO (sin email) -->
+            <div class="contact-info">
+              <p><i class="bi bi-telephone"></i> +57 (310) 580-8082</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Línea divisoria -->
+        <div class="footer-divider"></div>
+
+        <!-- Footer inferior -->
+        <div class="footer-bottom">
+          <div class="footer-bottom-content">
+            <p class="copyright">
+              &copy; 2025 ESTILO REAL. Todos los derechos reservados.
+            </p>
+            <div class="footer-bottom-links">
+              <a href="#">Privacidad</a>
+              <a href="#">Términos</a>
+              <a href="#">Cookies</a>
+              <a href="#">Aviso legal</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Sidebar del Carrito -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+      <!-- El contenido se genera dinámicamente -->
+    </div>
+
+    <script src="assets/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Archivo del carrito -->
+    <script src="carrito.js"></script>
+    
+    <script>
+      // Función para obtener el nombre del usuario desde localStorage
+      function getUserInfo() {
+        const userName = localStorage.getItem('userName');
+        const userEmail = localStorage.getItem('userEmail');
+        const isLoggedIn = localStorage.getItem('isLoggedIn');
+        
+        return {
+          userName: userName || null,
+          userEmail: userEmail || null,
+          isLoggedIn: isLoggedIn === 'true'
+        };
+      }
+
+      // Función para cerrar sesión
+      function logout() {
+        localStorage.removeItem('userName');
+        localStorage.removeItem('userEmail');
+        localStorage.removeItem('isLoggedIn');
+        localStorage.removeItem('userId');
+        
+        // Redirigir a la página principal
+        window.location.href = 'index.html';
+      }
+
+      // Función para obtener iniciales del nombre
+      function getInitials(name) {
+        return name
+          .split(' ')
+          .map(word => word.charAt(0))
+          .join('')
+          .toUpperCase()
+          .substring(0, 2);
+      }
+
+      // Actualizar la sección de autenticación en la navegación
+      function updateAuthSection() {
+        const authSection = document.getElementById('authSection');
+        const userInfo = getUserInfo();
+
+        if (userInfo.isLoggedIn && userInfo.userName) {
+          // Usuario ha iniciado sesión - mostrar menú de usuario
+          const initials = getInitials(userInfo.userName);
+          
+          authSection.innerHTML = `
+           <div class="user-menu">
+              <div class="dropdown">
+                <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" data-bs-toggle="dropdown">
+                  <div class="user-avatar">${initials}</div>
+                  <span class="user-name ms-2 d-none d-md-block">${userInfo.userName}</span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Cerrar Sesión</a></li>
+                </ul>
+              </div>
+            </div>
+          `;
+        } else {
+          // Usuario no ha iniciado sesión - mostrar botón de iniciar sesión
+          authSection.innerHTML = `
+            <a href="login/iniciarsesion.html" class="btn-login" id="loginButton">
+              Iniciar Sesión
+            </a>
+          `;
+        }
+      }
+
+      // Función para cargar productos desde la base de datos
+      async function loadProducts() {
+        try {
+          const response = await fetch('get_products.php');
+          
+          if (!response.ok) {
+            throw new Error('Error al cargar productos');
+          }
+          
+          const products = await response.json();
+          return products;
+          
+        } catch (error) {
+          console.error('Error al cargar productos:', error);
+          return [];
+        }
+      }
+
+      // Función para cargar un producto específico por ID
+      async function loadProductById(productId) {
+        try {
+          const products = await loadProducts();
+          return products.find(p => p.id == productId);
+        } catch (error) {
+          console.error('Error al cargar el producto:', error);
+          return null;
+        }
+      }
+
+      // Función para mostrar productos relacionados
+      function displayRelatedProducts(products, currentProductId, currentCategory) {
+        const relatedProductsContainer = document.getElementById('relatedProducts');
+        relatedProductsContainer.innerHTML = '';
+        
+        // Filtrar productos de la misma categoría (excluyendo el actual)
+        const relatedProducts = products.filter(p => 
+          p.categoria.toLowerCase() === currentCategory.toLowerCase() && 
+          p.id != currentProductId
+        );
+        
+        if (relatedProducts.length === 0) {
+          relatedProductsContainer.innerHTML = `
+            <div class="col-12">
+              <p style="text-align: center; color: #666; font-family: 'Inter', sans-serif; grid-column: 1 / -1;">
+                No hay productos relacionados disponibles en esta categoría.
+              </p>
+            </div>
+          `;
+          return;
+        }
+        
+        // Mostrar máximo 3 productos relacionados
+        const productsToShow = relatedProducts.slice(0, 3);
+        
+        productsToShow.forEach(product => {
+          const productCard = document.createElement('div');
+          productCard.className = 'product-card';
+          
+          const hasDiscount = product.descuento && product.porcentaje_descuento > 0;
+          let priceHTML = `$${parseFloat(product.precio).toFixed(2)}`;
+          
+          if (hasDiscount && product.precio_final) {
+            priceHTML = `$${parseFloat(product.precio_final).toFixed(2)} <span style="text-decoration: line-through; color: #999; font-size: 0.9rem; margin-left: 5px;">$${parseFloat(product.precio).toFixed(2)}</span>`;
+          }
+          
+          // Asegurar que la imagen tenga una ruta válida
+          const productImage = product.imagen && product.imagen !== '' ? 
+            product.imagen : 
+            'https://via.placeholder.com/300x400?text=Imagen+No+Disponible';
+          
+          productCard.innerHTML = `
+            <div class="product-image">
+              <img src="${productImage}" alt="${product.nombre}" 
+                   onerror="this.src='https://via.placeholder.com/300x400?text=Imagen+No+Disponible'"
+                   style="width: 100%; height: 300px; object-fit: cover;">
+              <div class="product-overlay">
+                <a href="detalle-producto.html?product=${product.id}" class="btn-view-details">VER DETALLES</a>
+              </div>
+            </div>
+            <div class="product-info" style="padding: 15px;">
+              <p class="product-category" style="font-family: 'Inter', sans-serif; font-size: 0.8rem; color: #8a8a8a; margin-bottom: 5px;">${product.categoria.toUpperCase()}</p>
+              <h5 class="product-title" style="font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 500; margin-bottom: 10px;">${product.nombre}</h5>
+              <p class="product-price" style="font-family: 'Playfair Display', serif; font-weight: 600; color: #000;">${priceHTML}</p>
+            </div>
+          `;
+          
+          relatedProductsContainer.appendChild(productCard);
+        });
+      }
+
+      // ========== SISTEMA DE COMENTARIOS Y CALIFICACIONES ==========
+
+      // Función para obtener las reseñas de un producto desde localStorage
+      function getProductReviews(productId) {
+        const reviews = localStorage.getItem(`product_reviews_${productId}`);
+        return reviews ? JSON.parse(reviews) : [];
+      }
+
+      // Función para guardar las reseñas de un producto en localStorage
+      function saveProductReviews(productId, reviews) {
+        localStorage.setItem(`product_reviews_${productId}`, JSON.stringify(reviews));
+      }
+
+      // Función para calcular el promedio de calificaciones
+      function calculateAverageRating(reviews) {
+        if (reviews.length === 0) return 0;
+        
+        const total = reviews.reduce((sum, review) => sum + parseInt(review.rating), 0);
+        return (total / reviews.length).toFixed(2);
+      }
+
+      // Función para mostrar las estrellas de calificación
+      function displayRatingStars(rating, container) {
+        container.innerHTML = '';
+        
+        const fullStars = Math.floor(rating);
+        const hasHalfStar = rating % 1 !== 0;
+        
+        for (let i = 0; i < 5; i++) {
+          const star = document.createElement('i');
+          if (i < fullStars) {
+            star.className = 'bi bi-star-fill';
+          } else if (i === fullStars && hasHalfStar) {
+            star.className = 'bi bi-star-half';
+          } else {
+            star.className = 'bi bi-star';
+          }
+          container.appendChild(star);
+        }
+      }
+
+      // Función para mostrar las reseñas de un producto
+      function displayProductReviews(productId) {
+        const reviewsContainer = document.getElementById('productReviews');
+        const reviews = getProductReviews(productId);
+        
+        if (reviews.length === 0) {
+          reviewsContainer.innerHTML = `
+            <div class="no-reviews">
+              <p>Este producto aún no tiene reseñas.</p>
+              <p>Sé el primero en dejar tu opinión.</p>
+            </div>
+          `;
+          return;
+        }
+        
+        // Calcular el promedio de calificaciones
+        const averageRating = calculateAverageRating(reviews);
+        
+        // Actualizar la calificación en la sección de detalles del producto
+        const ratingContainer = document.getElementById('productRating');
+        const ratingText = document.getElementById('ratingText');
+        
+        displayRatingStars(averageRating, ratingContainer);
+        ratingText.textContent = `${averageRating} (${reviews.length} reseña${reviews.length !== 1 ? 's' : ''})`;
+        
+        // Mostrar las reseñas
+        reviewsContainer.innerHTML = reviews.map(review => `
+          <div class="review-card">
+            <div class="review-header">
+              <div>
+                <div class="reviewer-name">${review.name}</div>
+                <div class="review-date">${review.date}</div>
+              </div>
+              <div class="review-rating">
+                ${Array.from({length: 5}, (_, i) => 
+                  `<i class="bi ${i < review.rating ? 'bi-star-fill' : 'bi-star'} review-star"></i>`
+                ).join('')}
+              </div>
+            </div>
+            <div class="review-text">${review.comment}</div>
+          </div>
+        `).join('');
+      }
+
+      // Función para manejar el envío del formulario de reseñas
+      function handleReviewFormSubmit(productId) {
+        const reviewForm = document.getElementById('reviewForm');
+        
+        if (!reviewForm) return;
+        
+        reviewForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          // Obtener los datos del formulario
+          const ratingInput = document.querySelector('input[name="rating"]:checked');
+          const nameInput = document.getElementById('reviewerName');
+          const commentInput = document.getElementById('reviewComment');
+          
+          // Validar que se haya seleccionado una calificación
+          if (!ratingInput) {
+            showNotification('Por favor, selecciona una calificación con estrellas');
+            return;
+          }
+          
+          // Crear objeto de reseña
+          const review = {
+            id: Date.now(), // ID único basado en timestamp
+            productId: productId,
+            rating: parseInt(ratingInput.value),
+            name: nameInput.value,
+            comment: commentInput.value,
+            date: new Date().toLocaleDateString('es-ES', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric'
+            })
+          };
+          
+          // Guardar la reseña
+          const reviews = getProductReviews(productId);
+          reviews.unshift(review); // Agregar al inicio para mostrar las más recientes primero
+          saveProductReviews(productId, reviews);
+          
+          // Actualizar la visualización de reseñas
+          displayProductReviews(productId);
+          
+          // Resetear el formulario
+          reviewForm.reset();
+          
+          // Desmarcar las estrellas
+          document.querySelectorAll('input[name="rating"]').forEach(input => {
+            input.checked = false;
+          });
+          
+          // Mostrar notificación de éxito
+          showNotification('¡Gracias por tu reseña!');
+        });
+      }
+
+      function displayCurrentProduct(product) {
+        if (!product) {
+            console.error('Producto no disponible');
+            document.body.innerHTML = '<div style="padding: 100px; text-align: center;"><h2>Producto no encontrado</h2></div>';
+            return;
+        }
+
+        // Actualizar la información del producto
+        document.getElementById('productCategory').textContent = product.categoria ? product.categoria.toUpperCase() : 'CATEGORÍA NO DISPONIBLE';
+        document.getElementById('productTitle').textContent = product.nombre || 'Producto sin nombre';
+        
+        // Actualizar el precio (convertir a pesos colombianos si es necesario)
+        let priceHTML = '';
+        if (product.precio) {
+            const hasDiscount = product.descuento && product.porcentaje_descuento > 0;
+            
+            if (hasDiscount && product.precio_final) {
+                priceHTML = `$${parseFloat(product.precio_final).toLocaleString('es-CO')} COP <span style="text-decoration: line-through; color: #999; font-size: 1.2rem; margin-left: 10px;">$${parseFloat(product.precio).toLocaleString('es-CO')} COP</span>`;
+            } else {
+                priceHTML = `$${parseFloat(product.precio).toLocaleString('es-CO')} COP`;
+            }
+        } else {
+            priceHTML = 'Precio no disponible';
+        }
+        document.getElementById('productPrice').innerHTML = priceHTML;
+        
+        // Actualizar la descripción
+        document.getElementById('productDescription').textContent = product.descripcion || 'Descripción no disponible.';
+        
+        // Actualizar las imágenes
+        const mainImage = document.getElementById('mainProductImage');
+        if (product.imagen && product.imagen !== '') {
+            mainImage.src = product.imagen;
+        } else {
+            mainImage.src = 'https://via.placeholder.com/600x800?text=Imagen+No+Disponible';
+        }
+        mainImage.alt = product.nombre || 'Producto';
+        
+        // Generar miniaturas
+        const thumbnailsContainer = document.getElementById('productThumbnails');
+        thumbnailsContainer.innerHTML = '';
+        
+        // Por simplicidad, usamos la misma imagen como miniatura
+        // En un caso real, podrías tener múltiples imágenes en la base de datos
+        const thumbnail = document.createElement('img');
+        thumbnail.src = mainImage.src;
+        thumbnail.alt = `${product.nombre} - Vista 1`;
+        thumbnail.className = 'product-thumbnail active';
+        thumbnail.setAttribute('data-image', mainImage.src);
+        thumbnail.addEventListener('click', function() {
+            mainImage.src = this.getAttribute('data-image');
+        });
+        thumbnailsContainer.appendChild(thumbnail);
+        
+        // Actualizar la calificación con reseñas reales
+        const reviews = getProductReviews(product.id);
+        const averageRating = calculateAverageRating(reviews);
+        const ratingContainer = document.getElementById('productRating');
+        const ratingText = document.getElementById('ratingText');
+        
+        displayRatingStars(averageRating, ratingContainer);
+        ratingText.textContent = `${averageRating} (${reviews.length} reseña${reviews.length !== 1 ? 's' : ''})`;
+        
+        // Inicializar el sistema de reseñas
+        displayProductReviews(product.id);
+        handleReviewFormSubmit(product.id);
+
+        // Actualizar el botón de favoritos
+        updateFavButton(product.id);
+
+        // Agregar funcionalidad al botón "Añadir al carrito"
+        const addToCartBtn = document.querySelector('.add-to-cart-btn');
+        addToCartBtn.addEventListener('click', function() {
+            // Ya no necesitamos color y talla
+            carrito.agregarProducto(product, 'Único', 'Única', 1);
+        });
+
+        // Agregar funcionalidad al botón de favoritos
+        const favBtn = document.getElementById('productFavBtn');
+        if (favBtn) {
+            favBtn.addEventListener('click', function() {
+                const wasAdded = toggleFavorite(product.id);
+                
+                // Actualizar apariencia del botón
+                if (wasAdded) {
+                    this.classList.add('active');
+                    this.innerHTML = '<i class="bi bi-heart-fill"></i>';
+                    showNotification('Producto agregado a favoritos');
+                } else {
+                    this.classList.remove('active');
+                    this.innerHTML = '<i class="bi bi-heart"></i>';
+                    showNotification('Producto removido de favoritos');
+                }
+            });
+        }
+      }
+
+      // Función para buscar productos
+      async function searchProducts(query) {
+        if (!query.trim()) {
+            document.getElementById('searchResults').innerHTML = '';
+            document.getElementById('searchResults').style.display = 'none';
+            return;
+        }
+
+        const products = await loadProducts();
+        const results = products.filter(product => 
+            product.nombre.toLowerCase().includes(query.toLowerCase()) ||
+            product.descripcion.toLowerCase().includes(query.toLowerCase()) ||
+            product.categoria.toLowerCase().includes(query.toLowerCase())
+        ).slice(0, 5); // Mostrar máximo 5 resultados
+
+        const searchResults = document.getElementById('searchResults');
+        
+        if (results.length === 0) {
+            searchResults.innerHTML = '<div class="search-result-item">No se encontraron productos</div>';
+        } else {
+            searchResults.innerHTML = results.map(product => {
+                const isFav = isFavorite(product.id);
+                return `
+                <div class="search-result-item" onclick="window.location.href='detalle-producto.html?product=${product.id}'">
+                    <img src="${product.imagen}" alt="${product.nombre}" 
+                         onerror="this.src='https://via.placeholder.com/40x40?text=Imagen'">
+                    <div class="search-result-info">
+                        <h5>${product.nombre}</h5>
+                        <p>${product.categoria} - $${parseFloat(product.precio).toLocaleString('es-CO')} COP</p>
+                    </div>
+                    ${isFav ? '<i class="bi bi-heart-fill text-danger"></i>' : ''}
+                </div>
+                `;
+            }).join('');
+        }
+        
+        searchResults.style.display = 'block';
+      }
+
+      // JavaScript principal para funcionalidades de la página de detalles
+      document.addEventListener('DOMContentLoaded', async function() {
+        // Actualizar la sección de autenticación
+        updateAuthSection();
+
+        // Inicializar contador del carrito
+        carrito.actualizarContadorCarrito();
+        updateFavCount();
+
+        // Obtener el ID del producto de la URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('product');
+        
+        if (!productId) {
+          console.error('No se proporcionó ID de producto');
+          document.body.innerHTML = '<div style="padding: 100px; text-align: center;"><h2>Error: No se especificó un producto</h2><p><a href="index.html">Volver a la tienda</a></p></div>';
+          return;
+        }
+
+        // Mostrar loading
+        const mainContent = document.querySelector('main');
+        const originalContent = mainContent.innerHTML;
+        mainContent.innerHTML = `
+          <div class="loading-spinner" style="padding: 100px 0; display: flex; justify-content: center; align-items: center;">
+            <div class="spinner" style="width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid #000; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+          </div>
+        `;
+
+        try {
+          // Cargar el producto específico
+          const product = await loadProductById(productId);
+          
+          // Restaurar contenido y mostrar producto
+          mainContent.innerHTML = originalContent;
+          
+          if (product) {
+            displayCurrentProduct(product);
+            
+            // Cargar todos los productos para mostrar los relacionados
+            const allProducts = await loadProducts();
+            displayRelatedProducts(allProducts, productId, product.categoria);
+          } else {
+            mainContent.innerHTML = '<div style="padding: 100px; text-align: center;"><h2>Producto no encontrado</h2><p><a href="index.html">Volver a la tienda</a></p></div>';
+          }
+          
+        } catch (error) {
+          console.error('Error:', error);
+          mainContent.innerHTML = '<div style="padding: 100px; text-align: center;"><h2>Error al cargar el producto</h2><p><a href="index.html">Volver a la tienda</a></p></div>';
+        }
+
+        // Funcionalidad del buscador
+        const searchInput = document.querySelector('.search-input');
+        const searchIcon = document.querySelector('.search-container .nav-icon');
+        
+        if (searchInput && searchIcon) {
+          // Mostrar/ocultar barra de búsqueda
+          searchIcon.addEventListener('click', function(e) {
+            e.preventDefault();
+            searchInput.classList.toggle('active');
+            if (searchInput.classList.contains('active')) {
+              searchInput.focus();
+            } else {
+              document.getElementById('searchResults').style.display = 'none';
+            }
+          });
+
+          // Buscar al escribir
+          searchInput.addEventListener('input', function(e) {
+            searchProducts(e.target.value);
+          });
+
+          // Ocultar la barra de búsqueda al hacer clic fuera
+          document.addEventListener('click', function(e) {
+            if (!searchInput.contains(e.target) && !searchIcon.contains(e.target) && !document.getElementById('searchResults').contains(e.target)) {
+              searchInput.classList.remove('active');
+              document.getElementById('searchResults').style.display = 'none';
+            }
+          });
+
+          // Ocultar al presionar Escape
+          searchInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+              searchInput.classList.remove('active');
+              document.getElementById('searchResults').style.display = 'none';
+            }
+          });
+        }
+
+        // Funcionalidad del carrito
+        const cartIcon = document.getElementById('cartIcon');
+        const cartOverlay = document.getElementById('cartOverlay');
+        
+        if (cartIcon) {
+          cartIcon.addEventListener('click', function(e) {
+            e.preventDefault();
+            carrito.renderizarCarrito();
+            carrito.mostrarCarrito();
+          });
+        }
+
+        if (cartOverlay) {
+          cartOverlay.addEventListener('click', function() {
+            carrito.ocultarCarrito();
+          });
+        }
+      });
+
+      // Agregar el keyframe para la animación del spinner
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+      `;
+      document.head.appendChild(style);
+      
+      function getFavorites() {
+        const favorites = localStorage.getItem('favorites');
+        return favorites ? JSON.parse(favorites) : [];
+      }
+
+      // Función para guardar favoritos en localStorage
+      function saveFavorites(favorites) {
+        localStorage.setItem('favorites', JSON.stringify(favorites));
+        updateFavCount();
+      }
+
+      // Función para actualizar el contador de favoritos
+      function updateFavCount() {
+        const favorites = getFavorites();
+        const favCount = document.querySelector('.fav-count');
+        
+        if (favCount) {
+            if (favorites.length > 0) {
+                favCount.textContent = favorites.length;
+                favCount.style.display = 'flex';
+            } else {
+                favCount.style.display = 'none';
+            }
+        }
+      }
+
+      // Función para agregar/quitar producto de favoritos
+      function toggleFavorite(productId) {
+        const favorites = getFavorites();
+        const index = favorites.indexOf(productId);
+        
+        if (index > -1) {
+            // Remover de favoritos
+            favorites.splice(index, 1);
+        } else {
+            // Agregar a favoritos
+            favorites.push(productId);
+        }
+        
+        saveFavorites(favorites);
+        return index === -1; // Devuelve true si se agregó, false si se removió
+      }
+
+      // Función para verificar si un producto está en favoritos
+      function isFavorite(productId) {
+        const favorites = getFavorites();
+        return favorites.includes(productId);
+      }
+
+      // Función para mostrar notificación
+      function showNotification(message) {
+        // Crear elemento de notificación
+        const notification = document.createElement('div');
+        notification.className = 'notification';
+        notification.innerHTML = `
+            <i class="bi bi-check-circle"></i>
+            <span>${message}</span>
+        `;
+        
+        // Agregar al body
+        document.body.appendChild(notification);
+        
+        // Remover después de 3 segundos
+        setTimeout(() => {
+            notification.remove();
+        }, 3000);
+      }
+
+      // Función para actualizar el estado del botón de favoritos
+      function updateFavButton(productId) {
+        const favBtn = document.getElementById('productFavBtn');
+        if (favBtn) {
+            const isFav = isFavorite(productId);
+            if (isFav) {
+                favBtn.classList.add('active');
+                favBtn.innerHTML = '<i class="bi bi-heart-fill"></i>';
+            } else {
+                favBtn.classList.remove('active');
+                favBtn.innerHTML = '<i class="bi bi-heart"></i>';
+            }
+        }
+      }
+    </script>
+    
+  </body>
+</html>
